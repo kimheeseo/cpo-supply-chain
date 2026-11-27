@@ -7,7 +7,7 @@
 if(window.__cpoNov18Expansion)return;
 window.__cpoNov18Expansion=true;
 var DATA_CHECKED='2026-11-18';
-var RELEASE_DATE='2026-11-19';
+var RELEASE_DATE='2026-11-27';
 var domestic=[
  {company:'오이솔루션 (OE Solutions)',category:'외부광원 / ELS',product:'23 dBm O-band cooled ELSFP (200 mW/ch)',status:'샘플링 발표',evidence:'제조사 공식 보도자료',detail:'2026년 3분기 샘플 공급 개시 계획 발표. 양산 완료 또는 CPO 탑재 확정으로 해석하지 않음.',url:'https://oesolutions.com/ko/oe-solutions-announces-23dbm-ultra-high-power-cooled-elsfp-sampling-begins-q3-2026/'},
  {company:'에이치씨앤지 (HC&G)',category:'광결합 / PIC–fiber',product:'X-BRIDGE optical coupler',status:'개발 중',evidence:'제조사 공식 보도자료',detail:'CPO의 PIC–광섬유 간 수동 광결합부 개발 및 특허 관련 발표. 양산 사양 미공개.',url:'https://hcng.co.kr/kr/sub/media/media.php?bid=4&idx=108&mode=view'},
@@ -40,7 +40,7 @@ var style=document.createElement('style');style.id='cpoNov18Style';style.textCon
 .cpo-n18-entry h3{font-size:15px;margin:0 0 8px;color:#12304b}.cpo-n18-entry p{font-size:12px;margin:7px 0}
 .cpo-n18-entry a{color:#086ab1;font-size:12px;font-weight:700;word-break:break-all}
 .cpo-n18-meta{font-size:11px;color:#526980;margin-bottom:7px}.cpo-n18-status{font-size:11px;border-radius:50px;padding:3px 7px;background:#e9f2ff;color:#1d4f84;display:inline-block;margin-left:6px}
-.cpo-n18-viewport{height:clamp(300px,48vw,520px);background:radial-gradient(ellipse at 60% 30%,#344e68 0,#101c2a 66%,#0a121b 100%);border-radius:14px;overflow:hidden;position:relative}
+.cpo-n18-viewport{height:clamp(320px,52vw,580px);background:radial-gradient(ellipse at 55% 45%,#293641 0,#101824 72%);border-radius:14px;overflow:hidden;position:relative}
 .cpo-n18-viewport canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 .cpo-n18-viewport canvas:active{cursor:grabbing}
 .cpo-n18-fallback{color:#eff6ff;padding:25px;line-height:1.65;text-align:center}
@@ -74,14 +74,14 @@ html[data-theme="dark"] .cpo-n18-inspector h4,html[data-theme="dark"] .cpo-n18-p
 function init(){
  var tabs=$('.view-tabs'),existing=$('[data-view-panel="3d"]'),shell=tabs&&tabs.parentElement,arch=$('#architecture');
  if(!tabs||!existing||!shell||!arch||$('#cpoNov18Directory'))return;
- var badge=$('#buildBadge');if(badge)badge.textContent='v2.17.16 · '+RELEASE_DATE+' · CPO 3D / 패키징 / 국내 공급망';
+ var badge=$('#buildBadge');if(badge)badge.textContent='v2.17.17 · '+RELEASE_DATE+' · CPO 3D / 패키징 / 국내 공급망';
  var button1=document.createElement('button');button1.type='button';button1.id='viewTabCpoPro';button1.className='view-tab';button1.setAttribute('data-view','cpoPro');button1.textContent='실사형 CPO 3D';
  var button2=document.createElement('button');button2.type='button';button2.id='viewTabCpoPackaging';button2.className='view-tab';button2.setAttribute('data-view','cpoPackaging');button2.textContent='2D·2.5D·3D 패키징';
  tabs.appendChild(button1);tabs.appendChild(button2);
  var pro=document.createElement('div');pro.className='view-panel';pro.setAttribute('data-view-panel','cpoPro');pro.innerHTML='<div class="cpo-n18-view-heading"><div><h3>실사형 CPO 보드 · 3D 개념 모델</h3><small>Switch ASIC · 광엔진 · ELS · PM fiber · FAU · 전면 커넥터</small></div><small>부품 터치: 설명 · 드래그: 회전 · 휠/핀치: 확대</small></div><div class="cpo-n18-viewport" id="cpoNov18ProScene"><div class="cpo-n18-fallback">3D 모델을 준비하는 중입니다.</div></div><div class="cpo-n18-picker" id="cpoNov18ProPicker"><strong>부품 선택 · 보드를 직접 터치하거나 아래 이름을 선택하세요.</strong><div class="cpo-n18-chips" data-picker-buttons="pro"></div></div><div class="cpo-n18-inspector" id="cpoNov18ProInspector" aria-live="polite">부품을 선택하면 기능·실제 제품 예시·제조사 링크가 표시됩니다.</div><div class="cpo-n18-ui"><button type="button" id="cpoNov18ProReset">기본 시점</button><button type="button" id="cpoNov18ProExplode" aria-pressed="false">부품 분해 보기</button><button type="button" id="cpoNov18ProFiber" aria-pressed="true">광섬유 표시: 켬</button></div><div class="cpo-n18-facts"><div><b>Switch ASIC</b><p>중심 패키지의 고속 데이터 처리 칩</p></div><div><b>Optical Engine</b><p>ASIC 전기 신호와 광섬유 사이의 광·전 변환</p></div><div><b>ELS / PMF</b><p>외부 광원에서 광엔진으로 빛 공급</p></div><div><b>FAU / Front connector</b><p>광엔진에서 전면 광접속부로 연결</p></div></div><p class="cpo-n18-note">※ 조립·광경로 이해를 위한 3D 예시입니다. 실제 CPO 제조사의 패키지 치수, ASIC 포트 배선, PIC 배치 및 광손실은 반영하지 않습니다.</p>';
  shell.appendChild(pro);
  var pack=document.createElement('div');pack.className='view-panel';pack.setAttribute('data-view-panel','cpoPackaging');
- pack.innerHTML='<div class="cpo-n18-view-heading"><div><h3>2D / 2.5D / 3D TSV / 3D Hybrid Bonding</h3><small>패키징 구조를 선택하고 3D 단면의 개별 부품을 터치해 확인</small></div><small>교육용 구조 비교 · 실제 제조 공정 스펙 아님</small></div><div class="cpo-n18-ui" id="cpoNov18PackModes"><button class="active" type="button" data-mode="2d">2D Package</button><button type="button" data-mode="25d">2.5D Interposer</button><button type="button" data-mode="tsv">3D TSV + Micro-bump</button><button type="button" data-mode="hybrid">3D Hybrid Bonding</button></div><div class="cpo-n18-viewport" id="cpoNov18PackScene"><div class="cpo-n18-fallback">패키징 3D 모델을 준비하는 중입니다.</div></div><div class="cpo-n18-picker" id="cpoNov18PackPicker"><strong>레이어·다이·TSV·본딩 접점을 직접 터치하거나 부품명을 선택하세요.</strong><div class="cpo-n18-chips" data-picker-buttons="pack"></div></div><div class="cpo-n18-inspector" id="cpoNov18PackInspector" aria-live="polite">부품을 선택하면 위치, 역할, 실제 적용 기술 예시가 표시됩니다.</div><div class="cpo-n18-ui"><button type="button" id="cpoNov18PackReset">기본 시점</button><button type="button" id="cpoNov18PackExplode" aria-pressed="false">분해 보기</button><button type="button" id="cpoNov18HybridTsv" aria-pressed="false">Hybrid에서 TSV 함께 보기: 끔</button></div><div id="cpoNov18PackText" class="cpo-n18-facts"></div><p class="cpo-n18-note"><b>분류 주의:</b> 2D·2.5D·3D는 집적 구조의 구분, TSV는 다이 내부 수직 관통전극, Die-to-Die는 접합 대상, Micro-bump/Hybrid Bonding은 접합 방식입니다. 따라서 TSV와 Hybrid Bonding은 함께 적용할 수도 있습니다.</p>';
+ pack.innerHTML='<div class="cpo-n18-view-heading"><div><h3>2D / 2.5D / 3D TSV / 3D Hybrid Bonding</h3><small>패키징 구조를 선택하고 3D 단면의 개별 부품을 터치해 확인</small></div><small>교육용 단면 · 층 두께와 접점 간격은 보기 쉽게 확대</small></div><div class="cpo-n18-ui" id="cpoNov18PackModes"><button class="active" type="button" data-mode="2d">2D Package</button><button type="button" data-mode="25d">2.5D Interposer</button><button type="button" data-mode="tsv">3D TSV + Micro-bump</button><button type="button" data-mode="hybrid">3D Hybrid Bonding</button></div><div class="cpo-n18-viewport" id="cpoNov18PackScene"><div class="cpo-n18-fallback">패키징 3D 모델을 준비하는 중입니다.</div></div><div class="cpo-n18-picker" id="cpoNov18PackPicker"><strong>레이어·다이·TSV·본딩 접점을 직접 터치하거나 부품명을 선택하세요.</strong><div class="cpo-n18-chips" data-picker-buttons="pack"></div></div><div class="cpo-n18-inspector" id="cpoNov18PackInspector" aria-live="polite">부품을 선택하면 위치, 역할, 실제 적용 기술 예시가 표시됩니다.</div><div class="cpo-n18-ui"><button type="button" id="cpoNov18PackReset">기본 시점</button><button type="button" id="cpoNov18PackExplode" aria-pressed="false">분해 보기</button><button type="button" id="cpoNov18HybridTsv" aria-pressed="false">Hybrid에서 TSV 함께 보기: 끔</button></div><div id="cpoNov18PackText" class="cpo-n18-facts"></div><p class="cpo-n18-note"><b>분류 주의:</b> 2D·2.5D·3D는 집적 구조의 구분, TSV는 다이 내부 수직 관통전극, Die-to-Die는 접합 대상, Micro-bump/Hybrid Bonding은 접합 방식입니다. 따라서 TSV와 Hybrid Bonding은 함께 적용할 수도 있습니다.</p>';
  shell.appendChild(pack);
  function switchTab(key){
   if(pro3d && key!=='cpoPro')pro3d.ctx.pause();
@@ -139,7 +139,7 @@ function init(){
    clearOutline();var b=new T.Box3(),count=0;
    ctx.group.updateMatrixWorld(true);
    ctx.group.traverse(function(n){
-    if(!n.isMesh||!n.visible||n.userData.partKey!==key)return;
+    if(!n.isMesh||!partVisible(n)||n.userData.partKey!==key)return;
     if(inst!=null&&n.userData.partInstance!==inst)return;
     if(object&&inst==null&&n!==object)return;
     b.expandByObject(n);count++;
@@ -161,7 +161,7 @@ function init(){
   function refresh(){
    clearOutline();ctx.selectedPart=null;
    panel.textContent='3D 모델의 개별 부품을 터치하거나 아래 부품 버튼을 눌러 기능·관련 제품을 확인하세요.';
-   var keys=[];ctx.group.traverse(function(n){if(n.isMesh&&n.visible&&n.userData.partKey&&keys.indexOf(n.userData.partKey)<0)keys.push(n.userData.partKey)});
+   var keys=[];ctx.group.traverse(function(n){if(n.isMesh&&partVisible(n)&&n.userData.partKey&&keys.indexOf(n.userData.partKey)<0)keys.push(n.userData.partKey)});
    // Keep the fallback list ordered consistently, even on small screens.
    keys.sort(function(a,b){return Object.keys(catalog).indexOf(a)-Object.keys(catalog).indexOf(b)});
    buttons.innerHTML='';
@@ -171,12 +171,16 @@ function init(){
      buttons.appendChild(b);
    });
   }
+  function partVisible(object){
+   for(var node=object;node&&node!==ctx.group;node=node.parent){if(!node.visible)return false}
+   return true;
+  }
   function hitAt(ev){
    var rect=canvas.getBoundingClientRect();
    if(!rect.width||!rect.height)return;
    mouse.set((ev.clientX-rect.left)/rect.width*2-1,-((ev.clientY-rect.top)/rect.height)*2+1);
    ray.setFromCamera(mouse,ctx.camera);ctx.group.updateMatrixWorld(true);
-   var hit=ray.intersectObjects(ctx.group.children,true).find(function(x){return x.object.visible&&x.object.userData.partKey});
+   var hit=ray.intersectObjects(ctx.group.children,true).find(function(x){return partVisible(x.object)&&x.object.userData.partKey});
    if(hit)select(hit.object.userData.partKey,hit.object.userData.partInstance||null,hit.object);
   }
   canvas.addEventListener('pointerdown',function(ev){if(ev.button!==0&&ev.pointerType==='mouse')return;start={x:ev.clientX,y:ev.clientY,id:ev.pointerId}});
@@ -185,76 +189,296 @@ function init(){
   ctx.pick={select:select,refresh:refresh};refresh();
  }
 
+ var studioTexture;
+ function studioEnvironment(T){
+  if(studioTexture)return studioTexture;
+  var canvas=document.createElement('canvas');canvas.width=512;canvas.height=256;
+  var paint=canvas.getContext('2d');
+  var gradient=paint.createLinearGradient(0,0,0,256);
+  gradient.addColorStop(0,'#87919e');gradient.addColorStop(.5,'#414852');gradient.addColorStop(1,'#171b20');
+  paint.fillStyle=gradient;paint.fillRect(0,0,512,256);
+  paint.fillStyle='#fff8e9';paint.fillRect(98,28,98,52);
+  paint.fillStyle='#bcd7f7';paint.fillRect(290,45,69,82);
+  paint.fillStyle='#f9e5c7';paint.fillRect(436,61,22,78);
+  studioTexture=new T.CanvasTexture(canvas);
+  studioTexture.mapping=T.EquirectangularReflectionMapping;
+  studioTexture.encoding=T.sRGBEncoding;
+  return studioTexture;
+ }
  function initRenderer(container){if(!window.THREE){container.innerHTML='<div class="cpo-n18-fallback">Three.js 라이브러리를 로드하지 못했습니다. 위의 기술 설명과 비교 자료를 이용하세요.</div>';return null}
- var T=window.THREE;var scene=new T.Scene();scene.background=new T.Color(0x142235);var camera=new T.PerspectiveCamera(41,1,.1,300);camera.position.set(18,23,28);var renderer;
+ var T=window.THREE;var scene=new T.Scene();scene.background=new T.Color(0x192431).convertSRGBToLinear();scene.fog=new T.Fog(scene.background,34,75);scene.environment=studioEnvironment(T);var camera=new T.PerspectiveCamera(41,1,.1,300);camera.position.set(18,23,28);var renderer;
  try{renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});}catch(e){container.innerHTML='<div class="cpo-n18-fallback">이 기기에서 WebGL을 사용할 수 없습니다. 아래 기술 설명은 이용 가능합니다.</div>';return null}
- renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.outputEncoding=T.sRGBEncoding;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.outputEncoding=T.sRGBEncoding;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
  container.innerHTML='';container.appendChild(renderer.domElement);
- var amb=new T.HemisphereLight(0xdfeeff,0x25313e,1.35);scene.add(amb);
- var light=new T.DirectionalLight(0xffffff,2.4);light.position.set(-15,27,17);light.castShadow=true;light.shadow.mapSize.set(1024,1024);light.shadow.camera.left=-35;light.shadow.camera.right=35;light.shadow.camera.top=35;light.shadow.camera.bottom=-35;scene.add(light);
- var edge=new T.DirectionalLight(0x60b9ff,1.1);edge.position.set(16,13,-12);scene.add(edge);
+ var amb=new T.HemisphereLight(0xf1f5ff,0x3b3128,.95);scene.add(amb);
+ var light=new T.DirectionalLight(0xfff1dc,2.15);
+ light.position.set(-14,22,15);light.castShadow=true;
+ light.shadow.mapSize.set(2048,2048);
+ light.shadow.camera.left=-21;light.shadow.camera.right=21;
+ light.shadow.camera.top=19;light.shadow.camera.bottom=-19;
+ light.shadow.normalBias=.035;light.shadow.bias=-.00012;
+ scene.add(light);
+ var edge=new T.DirectionalLight(0x8cbaff,1.2);edge.position.set(9,12,-17);scene.add(edge);
  var ctl=T.OrbitControls?new T.OrbitControls(camera,renderer.domElement):null;if(ctl){ctl.enableDamping=true;ctl.dampingFactor=.07;ctl.maxPolarAngle=Math.PI*.48;ctl.minDistance=9;ctl.maxDistance=70;ctl.target.set(0,1,0);ctl.update()}
- var floor=new T.Mesh(new T.PlaneGeometry(100,100),new T.MeshStandardMaterial({color:0x152435,roughness:.94}));floor.rotation.x=-Math.PI/2;floor.position.y=-.7;floor.receiveShadow=true;scene.add(floor);
+ var floor=new T.Mesh(new T.PlaneGeometry(220,220),material(T,0x283340,0,.87));floor.rotation.x=-Math.PI/2;floor.position.y=-.7;floor.receiveShadow=true;scene.add(floor);
  var group=new T.Group();scene.add(group);
- function size(){var w=container.clientWidth||700,h=container.clientHeight||400;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)}size();
+ function size(){
+  var w=container.clientWidth||700,h=container.clientHeight||400;
+  camera.aspect=w/h;
+  var fit=Math.min(1,camera.aspect/1.14);
+  camera.fov=Math.min(62,T.MathUtils.radToDeg(2*Math.atan(Math.tan(T.MathUtils.degToRad(20.5))/fit)));
+  camera.updateProjectionMatrix();renderer.setSize(w,h,false);
+ }
+ size();
  var observer=window.ResizeObserver?new ResizeObserver(size):null;if(observer)observer.observe(container);else window.addEventListener('resize',size);
- var active=false;function frame(){if(!active)return;requestAnimationFrame(frame);if(ctl)ctl.update();renderer.render(scene,camera)}
- function activate(){size();if(!active){active=true;frame()}}function pause(){active=false}
+ var frameId=0;
+ function frame(){if(ctl)ctl.update();renderer.render(scene,camera);frameId=requestAnimationFrame(frame)}
+ function activate(){size();if(!frameId)frame()}
+ function pause(){cancelAnimationFrame(frameId);frameId=0}
  return {T:T,scene:scene,camera:camera,renderer:renderer,group:group,controls:ctl,activate:activate,pause:pause,size:size};
  }
- function material(T,color,metal,rough){return new T.MeshStandardMaterial({color:color,metalness:metal||0,roughness:rough==null?.38:rough})}
- function block(ctx,parent,w,h,d,x,y,z,mat){var T=ctx.T,o=new T.Mesh(new T.BoxGeometry(w,h,d),mat);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+ function material(T,color,metal,rough){return new T.MeshStandardMaterial({color:new T.Color(color).convertSRGBToLinear(),metalness:metal||0,roughness:rough==null?.38:rough})}
+ function block(ctx,parent,w,h,d,x,y,z,mat,bevel){
+  var T=ctx.T,geometry;
+  if(bevel){
+   var hw=w/2-bevel,hd=d/2-bevel;
+   var shape=new T.Shape();
+   shape.moveTo(-hw,-hd);shape.lineTo(hw,-hd);shape.lineTo(hw,hd);shape.lineTo(-hw,hd);shape.closePath();
+   geometry=new T.ExtrudeGeometry(shape,{depth:h-2*bevel,bevelEnabled:true,bevelSize:bevel,bevelThickness:bevel,bevelSegments:2,steps:1});
+   geometry.translate(0,0,-h/2+bevel);geometry.rotateX(-Math.PI/2);
+  }else geometry=new T.BoxGeometry(w,h,d);
+  var mesh=new T.Mesh(geometry,mat);
+  mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;
+ }
+ function boardFinish(ctx,mat){
+  var canvas=document.createElement('canvas');canvas.width=canvas.height=256;
+  var paint=canvas.getContext('2d'),pixels=paint.createImageData(256,256);
+  var seed=512;
+  for(var i=0;i<pixels.data.length;i+=4){
+   seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+   var grain=193+(seed>>>27)+((i/4)%9);
+   pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=grain;pixels.data[i+3]=255;
+  }
+  paint.putImageData(pixels,0,0);
+  var map=new ctx.T.CanvasTexture(canvas);
+  map.wrapS=map.wrapT=ctx.T.RepeatWrapping;map.repeat.set(.55,.55);
+  mat.roughnessMap=map;mat.bumpMap=map;mat.bumpScale=.018;
+  return mat;
+ }
+ function routing(ctx,parent,coordinates,y,mat){
+  coordinates.forEach(function(point){
+   var x=point[0],z=point[1];
+   for(var lane=-2;lane<=2;lane++){
+    var offset=lane*.12, targetX=x?x*.44+offset:offset;
+    var targetZ=x?z*.52+offset:z*.48;
+    var route=[[x+offset,y,z+offset],[x*.72+offset,y,z*(x?1:.7)+offset],[targetX,y,targetZ]];
+    var points=route.map(function(p){return new ctx.T.Vector3(p[0],p[1],p[2]);});
+    var curve=new ctx.T.CurvePath();
+    for(var index=1;index<points.length;index++)curve.add(new ctx.T.LineCurve3(points[index-1],points[index]));
+    var mesh=new ctx.T.Mesh(new ctx.T.TubeGeometry(curve,8,.025,5,false),mat);
+    parent.add(mesh);tagMesh(mesh,'trace');
+   }
+  });
+ }
  function ball(ctx,parent,r,x,y,z,mat){var T=ctx.T,o=new T.Mesh(new T.SphereGeometry(r,12,8),mat);o.position.set(x,y,z);parent.add(o);return o}
  function tube(ctx,parent,points,r,mat){var T=ctx.T,curve=new T.CatmullRomCurve3(points.map(function(a){return new T.Vector3(a[0],a[1],a[2])}));var mesh=new T.Mesh(new T.TubeGeometry(curve,52,r,8,false),mat);parent.add(mesh);return mesh}
  function peg(ctx,parent,r,h,x,y,z,mat){var T=ctx.T,m=new T.Mesh(new T.CylinderGeometry(r,r,h,12),mat);m.position.set(x,y,z);parent.add(m);return m}
  function createPro(){var ctx=initRenderer($('#cpoNov18ProScene'));if(!ctx)return null;var g=ctx.group,T=ctx.T;
- var pcb=material(T,0x00645c,.3,.36),gold=material(T,0xe4ad49,.78,.24),dark=material(T,0x161e30,.65,.26),silver=material(T,0xa5b8cb,.8,.26),oeMat=material(T,0x263854,.68,.25),blue=material(T,0x04b4ff,.35,.3),amber=material(T,0xffa72d,.2,.3),glass=material(T,0x52dff7,.3,.16);
- block(ctx,g,23,.8,15,0,0,0,pcb);block(ctx,g,23,.12,15,0,.47,0,gold);
- for(var i=0;i<4;i++){for(var k=0;k<3;k++){block(ctx,g,.06,.045,10,-8.8+i*5.7,.56,0,gold)}}
- [[-10,-6],[10,-6],[-10,6],[10,6]].forEach(function(p){peg(ctx,g,.3,.24,p[0],.61,p[1],gold)});
- var asic=new T.Group();g.add(asic);block(ctx,asic,7,.7,5.6,0,1.04,0,silver);block(ctx,asic,6.4,.7,5,0,1.78,0,dark);
- for(var ix=0;ix<18;ix++){block(ctx,asic,.13,.11,.24,-2.9+ix*.34,1.15,-2.9,gold);block(ctx,asic,.13,.11,.24,-2.9+ix*.34,1.15,2.9,gold)}
- var engines=new T.Group();g.add(engines);var coords=[[-7.6,-3.1],[-7.6,0],[-7.6,3.1],[7.6,-3.1],[7.6,0],[7.6,3.1],[0,-5.5],[0,5.5]];
- coords.forEach(function(p,i){var x=p[0],z=p[1],cell=new T.Group();engines.add(cell);block(ctx,cell,2.5,.24,1.8,x,.83,z,gold);block(ctx,cell,1.86,.65,1.32,x,1.25,z,oeMat);block(ctx,cell,1.32,.07,.85,x,1.63,z,silver);for(var j=-1;j<=1;j++)block(ctx,cell,.08,.12,.11,x+j*.5,1.03,z-1,gold);tagTree(cell,'oe',i+1)});
- var els=new T.Group();g.add(els);block(ctx,els,4.8,1.8,3.1,-7.9,1.48,-5.4,silver);block(ctx,els,4.2,.11,2.45,-7.9,2.45,-5.4,dark);
- var fibers=new T.Group();g.add(fibers);var pmf=new T.Group();fibers.add(pmf);var inputs=[[-7.6,-3.1],[-7.6,0],[-7.6,3.1]];inputs.forEach(function(p,i){tube(ctx,pmf,[[-7.5,1.6,-4.7],[-9.2,2.3,-3.4+i*.6],[-8.8,2.1,p[1]-.4],[p[0],1.55,p[1]]],.1,amber)});
- coords.forEach(function(p,i){var xx=-9.5+i*2.55;var z=p[1];tube(ctx,fibers,[[p[0],1.65,z],[p[0],2.3,-4.8],[xx,2.1,-6.1],[xx,1.3,-7]],.09,blue)});
- var connectors=new T.Group();g.add(connectors);var fau=new T.Group();g.add(fau);
- for(var j=0;j<8;j++){var xx=-9.35+j*2.65,port=new T.Group();connectors.add(port);block(ctx,port,1.94,1.12,1.05,xx,1.09,-7.55,silver);block(ctx,port,1.52,.58,.12,xx,1.22,-8.13,glass);block(ctx,port,.3,.2,.3,xx,1.72,-7.5,gold);tagTree(port,'connector',j+1);
- var coupler=block(ctx,fau,1.20,.28,.40,xx,1.36,-6.65,gold);tagMesh(coupler,'fau',j+1)}
- var smd=material(T,0x1d2833,.2,.62);for(var j=0;j<16;j++){var x=-10.1+(j%8)*2.85;var z=j<8?6.8:-6.8;if(Math.abs(x)<2&&z>0)continue;block(ctx,g,.6,.28,.38,x,.69,z,smd)}
- g.children.forEach(function(n){if(n.isMesh)tagMesh(n,n.material===gold?'trace':n.material===smd?'smd':'board')});
+ var pcb=boardFinish(ctx,material(T,0x075344,.1,.64));
+ var laminate=material(T,0x786044,.06,.66),gold=material(T,0xd6a252,.72,.31);
+ var dark=material(T,0x252d38,.46,.35),silver=material(T,0xa0afbc,.73,.32);
+ var nickel=material(T,0x626d7a,.78,.37),silicon=material(T,0x3c5e75,.46,.28);
+ var blue=material(T,0x2799b7,.15,.35),amber=material(T,0xe7a849,.16,.35);
+ var ceramic=material(T,0xdee4dc,.11,.35),black=material(T,0x111820,0,.76);
+ var smd=material(T,0x2d3036,.17,.62);
+ block(ctx,g,23,.80,15,0,0,0,laminate,.14);
+ block(ctx,g,22.96,.16,14.96,0,.43,0,pcb,.06);
+ block(ctx,g,22.94,.10,14.94,0,-.37,0,pcb,.04);
+ [[-10.65,-6.75],[10.65,-6.75],[-10.65,6.75],[10.65,6.75]].forEach(function(p){
+  tagMesh(peg(ctx,g,.34,.065,p[0],.54,p[1],gold),'board');
+  tagMesh(peg(ctx,g,.18,.065,p[0],.548,p[1],black),'board');
+ });
+ var coords=[[-7.6,-3.1],[-7.6,0],[-7.6,3.1],[7.6,-3.1],[7.6,0],[7.6,3.1],[0,-5.5],[0,5.5]];
+ routing(ctx,g,coords,.522,gold);
+ var asic=new T.Group();g.add(asic);
+ block(ctx,asic,7.6,.38,6,0,.72,0,pcb,.08);
+ block(ctx,asic,6.92,.36,5.48,0,1.08,0,nickel,.09);
+ block(ctx,asic,6.4,.7,5,0,1.78,0,dark,.17);
+ block(ctx,asic,5.94,.14,4.52,0,2.13,0,silicon,.04);
+ for(var ix=0;ix<18;ix++){
+  block(ctx,asic,.13,.08,.28,-2.9+ix*.34,.93,-2.91,gold);
+  block(ctx,asic,.13,.08,.28,-2.9+ix*.34,.93,2.91,gold);
+ }
+ var engines=new T.Group();g.add(engines);
+ coords.forEach(function(p,i){
+  var x=p[0],z=p[1],cell=new T.Group();engines.add(cell);
+  block(ctx,cell,2.5,.24,1.8,x,.64,z,pcb,.06);
+  block(ctx,cell,1.86,.65,1.32,x,1.08,z,dark,.10);
+  block(ctx,cell,1.16,.09,.85,x-.18,1.43,z,silicon,.025);
+  block(ctx,cell,.34,.15,1.0,x+.78,1.39,z,nickel,.04);
+  for(var j=-3;j<=3;j++)block(ctx,cell,.13,.055,.21,x+j*.29,.766,z-.79,gold);
+  tagTree(cell,'oe',i+1);
+ });
+ var els=new T.Group();g.add(els);
+ block(ctx,els,4.56,1.46,2.54,-7.9,1.29,-5.4,silver,.15);
+ block(ctx,els,4.15,.15,2.27,-7.9,2.07,-5.4,nickel,.045);
+ for(var rib=0;rib<13;rib++)block(ctx,els,.11,.20,1.80,-9.71+rib*.30,2.22,-5.4,silver,.035);
+ block(ctx,els,1.56,.58,.16,-7.66,1.38,-4.13,black,.04);
+ for(var aperture=-1;aperture<=1;aperture++)block(ctx,els,.19,.19,.16,-7.5+aperture*.37,1.59,-4.03,ceramic,.035);
+ var fibers=new T.Group();g.add(fibers);
+ var pmf=new T.Group();fibers.add(pmf);
+ coords.slice(0,3).forEach(function(p,i){
+  tube(ctx,pmf,[[-7.87+i*.37,1.6,-4.03],[-9.2-i*.18,2.12,-3.4+i*.6],[-8.8,1.96,p[1]-.4],[p[0],1.48,p[1]]],.062,amber);
+ });
+ coords.forEach(function(p,i){
+  var xx=-9.35+i*2.65,z=p[1];
+  tube(ctx,fibers,[[p[0],1.45,z],[p[0],2.10,-3.84-i*.1],[xx,1.89,-5.78],[xx,1.22,-6.64]],.061,blue);
+ });
+ var connectors=new T.Group();g.add(connectors);
+ var fau=new T.Group();g.add(fau);
+ for(var j=0;j<8;j++){
+  var xx=-9.35+j*2.65,port=new T.Group();connectors.add(port);
+  block(ctx,port,1.94,1.12,1.07,xx,1.09,-7.55,silver,.09);
+  block(ctx,port,1.5,.62,.08,xx,1.15,-8.102,black,.02);
+  block(ctx,port,1.03,.26,.07,xx,1.15,-8.145,ceramic,.021);
+  for(var pin=0;pin<8;pin++)block(ctx,port,.039,.039,.014,xx-.406+pin*.116,1.15,-8.187,black);
+  block(ctx,port,.56,.18,.47,xx,1.7,-7.53,nickel,.05);
+  tagTree(port,'connector',j+1);
+  var coupler=new T.Group();fau.add(coupler);
+  block(ctx,coupler,1.02,.34,.55,xx,1.22,-6.65,nickel,.06);
+  block(ctx,coupler,.76,.14,.42,xx,1.43,-6.65,ceramic,.04);
+  tagTree(coupler,'fau',j+1);
+ }
+ for(var bank=0;bank<4;bank++){
+  for(var item=0;item<12;item++){
+   var x=-10.17+item*.55+(bank%2)*13.49,z=bank<2?5.62:-6.97;
+   tagMesh(block(ctx,g,.32,.19,.43,x,.61,z,item%3?smd:ceramic,.044),'smd');
+   tagMesh(block(ctx,g,.3,.07,.075,x,.57,z+.214,nickel),'smd');
+   tagMesh(block(ctx,g,.3,.07,.075,x,.57,z-.214,nickel),'smd');
+  }
+ }
+ g.children.forEach(function(n){if(n.isMesh&&!n.userData.partKey)tagMesh(n,'board')});
  tagTree(asic,'asic');tagTree(els,'els');tagTree(fibers,'fiber');tagTree(pmf,'pmf');
  installPick(ctx,'pro');
- ctx.camera.position.set(22,22,27);ctx.controls&&ctx.controls.update();
+ resetView(ctx, true);
  return {ctx:ctx,asic:asic,engines:engines,els:els,fibers:fibers,connectors:connectors,fau:fau};
  }
+ function resetView(ctx,pro){
+  ctx.camera.position.set(pro?17:13,pro?19:11,pro?-26:-19);
+  if(ctx.controls){ctx.controls.target.set(0,pro?-.52:.85,pro?-.8:0);ctx.controls.update()}
+  else ctx.camera.lookAt(0,pro?-.52:.85,pro?-.8:0);
+ }
  function initPro(){if(!pro3d)pro3d=createPro();if(pro3d){window.__cpoFlow3dContexts=window.__cpoFlow3dContexts||{};window.__cpoFlow3dContexts.pro=pro3d.ctx;pro3d.ctx.activate()}}
- $('#cpoNov18ProReset').addEventListener('click',function(){if(!pro3d)return;pro3d.ctx.camera.position.set(22,22,27);if(pro3d.ctx.controls){pro3d.ctx.controls.target.set(0,1,0);pro3d.ctx.controls.update()}});
- var exp=false;$('#cpoNov18ProExplode').addEventListener('click',function(){if(!pro3d)return;exp=!exp;pro3d.asic.position.y=exp?2.2:0;pro3d.engines.position.y=exp?.95:0;pro3d.els.position.y=exp?2.5:0;pro3d.connectors.position.z=exp?-1.8:0;this.setAttribute('aria-pressed',String(exp))});
- var fiberOn=true;$('#cpoNov18ProFiber').addEventListener('click',function(){if(!pro3d)return;fiberOn=!fiberOn;pro3d.fibers.visible=fiberOn;this.textContent='광섬유 표시: '+(fiberOn?'켬':'끔');this.setAttribute('aria-pressed',String(fiberOn))});
+ $('#cpoNov18ProReset').addEventListener('click',function(){if(pro3d)resetView(pro3d.ctx,true)});
+ var exp=false;$('#cpoNov18ProExplode').addEventListener('click',function(){if(!pro3d)return;exp=!exp;pro3d.asic.position.y=exp?2.2:0;pro3d.engines.position.y=exp?.95:0;pro3d.els.position.y=exp?2.5:0;pro3d.connectors.position.z=exp?-1.8:0;this.setAttribute('aria-pressed',String(exp));pro3d.ctx.pick.refresh()});
+ var fiberOn=true;$('#cpoNov18ProFiber').addEventListener('click',function(){if(!pro3d)return;fiberOn=!fiberOn;pro3d.fibers.visible=fiberOn;this.textContent='광섬유 표시: '+(fiberOn?'켬':'끔');this.setAttribute('aria-pressed',String(fiberOn));pro3d.ctx.pick.refresh()});
  var mode='2d',packExplode=false,withTsv=false;var desc={
  '2d':['2D Package','두 개의 다이를 패키지 기판에 나란히 배치','다이가 수직 적층된 구조가 아니므로 일반적으로 TSV가 필요하지 않습니다.','D2D 수직 접합 필수 아님'],
  '25d':['2.5D Interposer','ASIC과 광엔진을 인터포저 위에 나란히 배치','실리콘 인터포저에는 TSV가 적용될 수 있지만 모든 2.5D 구조에서 필수는 아닙니다.','인터포저 기반 고밀도 수평 연결'],
  'tsv':['3D TSV + Micro-bump','적층 다이 내부에는 TSV, 다이 사이에는 Micro-bump','TSV는 관통 배선이며 Micro-bump는 다이 사이의 접속부입니다.','HBM 등의 일반적 3D 적층을 단순화'],
  'hybrid':['3D Hybrid Bonding','다이 사이 Cu–Cu 패드·절연막 직접 접합','Hybrid Bonding과 TSV는 대체 관계가 아닙니다. 필요하면 TSV가 동시에 사용됩니다.','Micro-bump 없는 미세 피치 접합']
  };
- function buildPackage(){if(!pack3d)return;var ctx=pack3d.ctx,g=ctx.group,T=ctx.T;while(g.children.length){var child=g.children[0];g.remove(child);child.traverse(function(n){if(n.geometry)n.geometry.dispose()})}
- var green=material(T,0x087764,.35,.34),silicon=material(T,0x8b9fb5,.65,.29),dark=material(T,0x2e4053,.54,.28),metal=material(T,0xe2a84d,.75,.21),iso=material(T,0x315778,.22,.4),bumps=material(T,0xd69762,.75,.27),under=material(T,0x465e74,.4,.45);
- tagMesh(block(ctx,g,16,.85,11,0,0,0,green),'board');for(var k=0;k<5;k++)tagMesh(block(ctx,g,13,.04,.13,0,.51,-4.5+k*2.1,metal),'trace');
- function die(parent,w,h,d,x,y,z,mat){return block(ctx,parent,w,h,d,x,y,z,mat)}
- if(mode==='2d'){tagMesh(die(g,5.2,1.1,6,-3.5,1.3,0,silicon),'dieA');tagMesh(die(g,5.2,1.1,6,3.5,1.3,0,dark),'dieB');for(var i=0;i<10;i++)tagMesh(peg(ctx,g,.15,.28,-5.5+i*1.2,.62,-3.2,metal),'bump')}
- if(mode==='25d'){tagMesh(die(g,13,.42,8,0,.85,0,under),'interposer');tagMesh(die(g,5.6,.94,5.2,2.65,1.64,0,dark),'dieA');tagMesh(die(g,4.2,.72,3.6,-3.5,1.54,0,silicon),'dieB');for(var i=0;i<11;i++)for(var j=0;j<5;j++){tagMesh(peg(ctx,g,.12,.2,-6.3+i*1.25,1.14,-3.5+j*1.75,metal),'bump')}}
- if(mode==='tsv'||mode==='hybrid'){var layers=[];for(var n=0;n<3;n++){var y=1.35+n*(packExplode?2.6:1.28);layers.push(y);tagMesh(die(g,10,.72,7,0,y,0,n===1?dark:silicon),'die',n+1)}
- for(var n=0;n<2;n++){var y=(layers[n]+layers[n+1])*.5;var bumpY=packExplode?layers[n]+.53:y;if(mode==='tsv'){for(var x=-4.4;x<=4.5;x+=1.1)for(var z=-2.7;z<=2.8;z+=1.25)tagMesh(ball(ctx,g,.14,x,bumpY,z,bumps),'microbump')}else{tagMesh(die(g,10,.07,7,0,layers[n]+.39,0,iso),'hybridInterface');for(var x=-4.6;x<4.9;x+=.44)for(var z=-3.15;z<3.2;z+=.44)tagMesh(peg(ctx,g,.085,.08,x,layers[n]+.45,z,metal),'hybridPad')}}
- if(mode==='tsv'||withTsv){for(var n=0;n<3;n++)for(var x=-3.7;x<4;x+=1.85)for(var z=-2.2;z<2.3;z+=2.2)tagMesh(peg(ctx,g,.16,.79,x,layers[n],z,metal),'tsv')}}
- var info=$('#cpoNov18PackText');var d=desc[mode];info.innerHTML='<div><b>'+txt(d[0])+'</b><p>'+txt(d[1])+'</p></div><div><b>핵심 구분</b><p>'+txt(d[2])+'</p></div><div><b>결론</b><p>'+txt(d[3])+'</p></div>';
- $('#cpoNov18HybridTsv').disabled=mode!=='hybrid';
- if(ctx.pick)ctx.pick.refresh();ctx.ctxReady=true;ctx.renderer.render(ctx.scene,ctx.camera);
+ function buildPackage(){
+  var info=$('#cpoNov18PackText'),d=desc[mode];
+  info.innerHTML='<div><b>'+txt(d[0])+'</b><p>'+txt(d[1])+'</p></div><div><b>핵심 구분</b><p>'+txt(d[2])+'</p></div><div><b>접속 구조</b><p>'+txt(d[3])+'</p></div>';
+  $('#cpoNov18HybridTsv').disabled=mode!=='hybrid';
+  if(!pack3d)return;
+  var ctx=pack3d.ctx,g=ctx.group;
+  while(g.children.length){
+   var child=g.children[0];g.remove(child);
+   child.traverse(function(mesh){if(mesh.geometry)mesh.geometry.dispose()});
+  }
+  var m=pack3d.materials;
+  tagMesh(block(ctx,g,16,.85,11,0,0,0,m.substrate,.14),'board');
+  [-.27,-.02,.23].forEach(function(y){
+   tagMesh(block(ctx,g,16.035,.032,11.035,0,y,0,m.copper,.01),'board');
+  });
+  tagMesh(block(ctx,g,15.92,.115,10.92,0,.43,0,m.mask,.04),'board');
+  var split=packExplode?1.15:0;
+  var isInterposer=mode==='25d';
+  var planar=mode==='2d'||isInterposer;
+  for(var track=0;track<7;track++){
+   var z=(track-3)*.36;
+   tagMesh(block(ctx,g,planar&&!isInterposer?11:14,.023,.085,0,.497,planar&&!isInterposer?z:-3.6+track*.17,m.copper),'trace');
+  }
+  if(planar){
+   var tier=isInterposer?.36+split:0;
+   if(isInterposer){
+    tagMesh(block(ctx,g,13,.38,8,0,.73+split,0,m.interposer,.08),'interposer');
+    tagMesh(block(ctx,g,12.91,.045,7.92,0,.935+split,0,m.dielectric,.014),'interposer');
+    for(var lane=0;lane<7;lane++)tagMesh(block(ctx,g,5.6,.025,.07,0,.967+split,(lane-3)*.42,m.copper),'trace');
+   }
+   var bumpBase=.558+tier;
+   [-3.5,isInterposer?2.65:3.5].forEach(function(center,index){
+    var off=packExplode?1.05:0;
+    for(var col=-3;col<=3;col++){
+     var joint=ball(ctx,g,.16,center+col*.54,bumpBase,-2.31,m.solder);
+     joint.scale.y=.63;tagMesh(joint,'bump');
+    }
+    var height=index===0?.88:1.03;
+    var key=index===0?'dieA':'dieB';
+    tagMesh(block(ctx,g,index===0?4.85:5.18,height,5.26,center,bumpBase+.1+height/2+off,0,index===0?m.silicon:m.darkDie,.095),key);
+    tagMesh(block(ctx,g,index===0?4.66:4.99,.052,5.04,center,bumpBase+.12+height+off,0,m.passivation,.016),key);
+   });
+  }else{
+   var hybrid=mode==='hybrid',thickness=hybrid?1.18:.72;
+   var positions=[1.35,1.35+(packExplode?2.6:1.28),1.35+(packExplode?5.2:2.56)];
+   positions.forEach(function(y,index){
+    tagMesh(block(ctx,g,10,thickness,7,0,y,0,index===1?m.darkDie:m.silicon,.055),'die',index+1);
+    tagMesh(block(ctx,g,9.9,.036,6.91,0,y+thickness/2-.005,0,m.passivation,.013),'die',index+1);
+    if(!hybrid||withTsv){
+     for(var via=0;via<7;via++){
+      // The front face exposes a row of sectioned vias inside each silicon die.
+      var x=-3.72+via*1.24;
+      tagMesh(peg(ctx,g,.185,thickness-.09,x,y,-3.47,m.dielectric),'tsv',index+1);
+      tagMesh(peg(ctx,g,.113,thickness-.045,x,y,-3.57,m.copper),'tsv',index+1);
+     }
+    }
+   });
+   positions.slice(0,-1).forEach(function(y){
+    var top=y+thickness/2;
+    if(hybrid)tagMesh(block(ctx,g,9.96,.076,6.96,0,top+.046,0,m.dielectric,.012),'hybridInterface');
+    var spacing=hybrid?.63:1.17;
+    var columns=hybrid?7:4,rows=hybrid?5:2;
+    for(var x=-columns;x<=columns;x++){
+     for(var z=-rows;z<=rows;z++){
+      if(hybrid){
+       tagMesh(peg(ctx,g,.132,.05,x*spacing,top+.08,z*spacing,m.copper),'hybridPad');
+      }else{
+       var joint=ball(ctx,g,.175,x*spacing,top+.278,z*spacing,m.solder);
+       joint.scale.y=1.56;tagMesh(joint,'microbump');
+       tagMesh(peg(ctx,g,.22,.053,x*spacing,top+.035,z*spacing,m.copper),'microbump');
+      }
+     }
+    }
+   });
+   if(hybrid&&!packExplode){
+    // Exposed edge pads make the bonded Cu interfaces visible in the assembled view.
+    positions.slice(0,-1).forEach(function(y){
+     for(var edge=0;edge<15;edge++)tagMesh(block(ctx,g,.26,.054,.09,-4.41+edge*.63,y+.67,-3.487,m.copper,.012),'hybridPad');
+    });
+   }
+  }
+  ctx.pick.refresh();ctx.ctxReady=true;ctx.renderer.render(ctx.scene,ctx.camera);
  }
- function initPack(){if(!pack3d){var c=initRenderer($('#cpoNov18PackScene'));if(!c)return;pack3d={ctx:c};c.camera.position.set(17,15,24);installPick(c,'pack');buildPackage()}window.__cpoFlow3dContexts=window.__cpoFlow3dContexts||{};window.__cpoFlow3dContexts.pack=pack3d.ctx;pack3d.ctx.activate()}
+ function initPack(){
+  if(!pack3d){
+   var ctx=initRenderer($('#cpoNov18PackScene'));if(!ctx){buildPackage();return}
+   var T=ctx.T;
+   pack3d={ctx:ctx,materials:{
+    substrate:material(T,0x30534c,.19,.62),mask:boardFinish(ctx,material(T,0x166e58,.14,.61)),
+    silicon:material(T,0x567589,.49,.32),darkDie:material(T,0x294351,.5,.38),
+    passivation:material(T,0x597f96,.52,.27),interposer:material(T,0x747481,.41,.4),
+    copper:material(T,0xe6a465,.68,.28),dielectric:material(T,0x44516c,.16,.55),
+    solder:material(T,0xcfb8aa,.65,.3)
+   }};
+   resetView(ctx,false);installPick(ctx,'pack');buildPackage();
+  }
+  window.__cpoFlow3dContexts=window.__cpoFlow3dContexts||{};
+  window.__cpoFlow3dContexts.pack=pack3d.ctx;pack3d.ctx.activate();
+ }
  $$('#cpoNov18PackModes [data-mode]').forEach(function(btn){btn.addEventListener('click',function(){mode=btn.getAttribute('data-mode');$$('#cpoNov18PackModes [data-mode]').forEach(function(b){b.classList.toggle('active',b===btn)});initPack();buildPackage()})});
- $('#cpoNov18PackReset').addEventListener('click',function(){initPack();if(!pack3d)return;pack3d.ctx.camera.position.set(17,15,24);pack3d.ctx.controls&&pack3d.ctx.controls.target.set(0,1,0);pack3d.ctx.controls&&pack3d.ctx.controls.update()});
+ $('#cpoNov18PackReset').addEventListener('click',function(){initPack();if(pack3d)resetView(pack3d.ctx,false)});
  $('#cpoNov18PackExplode').addEventListener('click',function(){packExplode=!packExplode;this.setAttribute('aria-pressed',String(packExplode));initPack();buildPackage()});
  $('#cpoNov18HybridTsv').addEventListener('click',function(){withTsv=!withTsv;this.textContent='Hybrid에서 TSV 함께 보기: '+(withTsv?'켬':'끔');this.setAttribute('aria-pressed',String(withTsv));initPack();buildPackage()});
  // Suspend rendering when the viewer is hidden; revive on explicit tab activation.

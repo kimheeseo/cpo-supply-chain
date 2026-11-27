@@ -1,9 +1,26 @@
-/* CPO Supply Chain | 2026-11-02 | industry/company/technology/events/supply-chain/Korea support */
+/* CPO Supply Chain | 2026-11-27 | industry/company/technology/events/supply-chain/Korea support */
 (function(){
 'use strict';
 if(window.__cpoIndustryExpansion20261102)return;
 window.__cpoIndustryExpansion20261102=true;
 var companies=[
+{id:'aaoi',name:'AOI',date:'2026-11-24',kind:'장기 공급계약 · 800G / 레이저 다이오드',
+ title:'AOI, Tier-1 데이터센터 고객과 4년 장기 공급계약',
+ text:'2027년 800G 트랜시버 최소 구매약정 약 15억 달러, 2028~2029년 레이저 다이오드 최소 구매약정 약 7억 달러를 발표했습니다. AOI는 레이저의 CPO 적용을 예상하며, 두 금액은 향후 구매약정입니다.',
+ source:'AOI 공식 발표',url:'https://newsroom.ao-inc.com/news-releases/aoi-announces-multi-year-long-term-agreement-with-tier-1-hyperscale-datacenter-customer/'},
+{id:'soitec',name:'Soitec',date:'2026-11-18',kind:'웨이퍼 실적 · 생산능력 예약',
+ title:'Soitec, Photonics-SOI 고객 약정 약 12억 달러',
+ text:'Photonics-SOI FY27 2분기 매출은 약 7,500만 달러이며, 향후 수년간의 생산능력 예약 약정은 약 12억 달러입니다. Photonics-SOI는 플러거블·NPO·CPO에 쓰이며, 회사는 용도별 매출을 공개하지 않았습니다.',
+ source:'Soitec 공식 IR',url:'https://www.soitec.com/home/group/corporate/newsroom/press-releases/content/2026/11/18/soitec-reports-second-quarter-revenue-and-half-year-results-of-fiscal-year-2027'},
+{id:'nvidia',name:'NVIDIA · SPIL',date:'2026-11-17',kind:'첨단 패키징 · 생산능력 확대',
+ title:'NVIDIA·SPIL, 대만 첨단 패키징 생산라인 확대',
+ text:'다년 계약으로 범핑·인터포저 웨이퍼 제조·조립·시험 라인을 확충하고 2029년 중반까지 NVIDIA 전용 계약 생산능력을 높일 계획입니다. NVIDIA는 별도 10월 발표에서 SPIL의 CPO 광엔진 생산능력 15배 확대 목표 시점을 2027년 중반으로 제시했습니다.',
+ source:'NVIDIA 공식 IR',url:'https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Expands-Commitments-With-Supply-Chain-Partners-to-Support-AI-Infrastructure-Buildout/default.aspx'},
+{id:'nvidia',name:'Lambda · NVIDIA',date:'2026-11-16',kind:'CPO 스위치 · 실제 구축',
+ title:'Lambda, NVIDIA Photonics CPO로 Blackwell Ultra GPU 1만 개 이상 연결',
+ text:'퀘벡 AI 캠퍼스에 NVIDIA Photonics 스위치를 구축했다고 발표했습니다. 스위치는 800 Gb/s 포트 144개, 액체 냉각, 교체형 외부 광원 18개를 갖췄습니다. Lambda의 비교 시험에서 포드 지연은 10.1% 낮았고 광학부 중앙값 온도는 36°C 대 51°C였습니다.',
+ source:'Lambda 공식 발표',url:'https://lambda.com/blog/worlds-first-large-scale-deployment-of-nvidia-photonics-switches-with-cpo'},
+
 {id:'coherent',name:'Coherent',date:'2026-11-04',kind:'광연결 실매출 · Optical Engine',text:'FY2027 Q1 Scale-across/DCI 분기 매출 2억 달러 초과(실제 인식 매출, CPO 전용 아님). PhotonLink 5년 약 200억 달러 LTA는 미래 계약이며 매출로 인식된 금액과 구분합니다.',url:'https://ir.coherent.com/static-files/4c75f2dd-b6ef-4abb-9cf1-df95638a9058'},
 {id:'lumentum',name:'Lumentum',date:'2026-11-02',kind:'NPO/CPO 수주 · ELS',text:'FY2027 Q1 회사 전체 매출 12.626억 달러. 두 번째 NPO/CPO 주요 고객 수주와 50억 달러 초과 구매약정을 발표했습니다. 약정 금액은 CPO 인식매출이 아닙니다.',url:'https://investor.lumentum.com/financial-news-releases/news-details/2026/Lumentum-Announces-First-Quarter-of-Fiscal-Year-2027-Financial-Results/default.aspx'},
 {id:'nvidia',name:'NVIDIA',date:'2026-10-21',kind:'CPO 직접',text:'Spectrum-X / Quantum-X Photonics CPO와 광엔진 패키징 생태계 확대. SPIL 생산능력 확대 목표는 계획 수치로, 실제 출하량과 구분해야 합니다.',url:'https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-and-Supply-Chain-Partners-Expand-Capacity-to-Accelerate-AI-Infrastructure-Buildout/default.aspx'},
@@ -20,6 +37,7 @@ var companies=[
 ];
 companies.sort(function(a,b){var ad=/^20\d{2}-\d{2}-\d{2}$/.test(a.date)?a.date:'0000';var bd=/^20\d{2}-\d{2}-\d{2}$/.test(b.date)?b.date:'0000';return bd.localeCompare(ad);});
 var technologies=[
+{name:'교체형 ELS · CPO 스위치 운용',meta:'Lambda · NVIDIA Photonics 구축 사례',text:'광엔진을 ASIC 가까이에 배치하고 ELS는 스위치에서 교체할 수 있는 구조입니다. Lambda는 랙·확장 단위·포드에서 지연을 비교했으며, 공개 수치는 해당 시스템과 비교 조건에서 측정한 결과입니다.',source:'https://lambda.com/blog/worlds-first-large-scale-deployment-of-nvidia-photonics-switches-with-cpo'},
 {name:'CPO 매출 · 구매약정 구분',meta:'매출인식 ≠ 구매약정 ≠ 양산 계획',text:'Coherent의 Scale-across/DCI 매출은 실제 분기 인식 매출이나 CPO 전용으로 분리된 값이 아닙니다. Lumentum의 NPO/CPO 구매약정 및 Coherent의 PhotonLink LTA는 미래 계약으로 인식 매출과 구분합니다.',source:'https://ir.coherent.com/static-files/4c75f2dd-b6ef-4abb-9cf1-df95638a9058'},
 {name:'IWCS 2026 · MMC Blind-Mate 접속',meta:'US Conec · 고밀도 커넥터 기술논문',text:'MMC 기반 Blind-Mate 구조의 독립 Float·정렬오차 흡수와 반복 체결, 환경·기계 시험 항목을 소개합니다. 자료 공개는 CPO용 양산 인증을 의미하지 않습니다.',source:'https://www.usconec.com/resources/white-papers'},
 {name:'CPO · Co-Packaged Optics',meta:'ASIC과 광엔진의 패키지 근접 집적',text:'고속 전기 배선을 줄여 손실·전력·전면 밀도 문제를 완화합니다. 제조 수율, 열, 광접속·수리 가능성은 별도 해결 과제입니다.',source:'https://www.broadcom.com/info/optics/cpo'},
@@ -61,9 +79,9 @@ function mount(){
  if(document.getElementById('cpoIndustry20261102'))return;
  var hero=document.querySelector('main.wrap .hero');
  if(!hero||!hero.parentNode)return;
- var root=el('section','cpo26-panel');root.id='cpoIndustry20261102';root.setAttribute('aria-label','2026년 11월 10일 CPO 업계 업데이트');
+ var root=el('section','cpo26-panel');root.id='cpoIndustry20261102';root.setAttribute('aria-label','2026년 11월 27일 CPO 업계 업데이트');
  var heading=el('div','cpo26-head');
- var headingTitle=el('div');headingTitle.append(el('strong','', 'CPO 산업 업데이트 · 2026.11.10'),el('p','','11월 신규 실적·CPO 매출/수주 구분·IWCS 기술논문 반영 | 기존 기업·행사·공급망·국내 영업 가이드 유지'));
+ var headingTitle=el('div');headingTitle.append(el('strong','', 'CPO 산업 업데이트 · 2026.11.27'),el('p','','CPO 스위치 실제 구축, 레이저 장기 공급, Photonics-SOI 실적, 첨단 패키징 증설'));
  heading.append(headingTitle);
  var tabs=el('div','cpo26-tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','CPO 산업 콘텐츠 분류');
  var view=el('div','cpo26-content');
@@ -80,7 +98,7 @@ function mount(){
  layers.forEach(function(x){sections.layers.append(card(x.name,x.companies,x.text,null));});
  korea.forEach(function(x){sections.korea.append(card(x.name,'한국 영업·기술 지원 확인 항목',x.text,x.url));});
  var sales=el('button','cpo26-open-sales','기존 국내 영업업체 상세 보기');sales.type='button';sales.addEventListener('click',function(){var target=document.getElementById('koreaSalesBtn');if(target)target.click();});sections.korea.prepend(sales);
- var foot=el('p','cpo26-disclaimer','기준일 2026-11-10. 기사 발표일과 행사 개최일은 구분합니다. 시연·개발·공급망 참여·회사 전체 실적은 CPO 전용 양산/매출을 뜻하지 않습니다. 국내 유통권·규격·호환성은 반드시 제조사에 재확인하세요.');
+ var foot=el('p','cpo26-disclaimer','검토 기준 2026-11-27 (한국시간). 각 카드의 날짜는 원문 발표일입니다.');
  root.append(heading,tabs,view,foot);
  var main=hero.closest('main'),anchor=document.getElementById('weeklyTrendBrief')||document.getElementById('eventFilter');
  while(anchor&&anchor.parentElement!==main)anchor=anchor.parentElement;
@@ -92,7 +110,7 @@ function enhanceExistingNews(){
   var obj=C[x.id];if(!obj)return;
   var news=Array.isArray(obj.news)?obj.news:[];
   if(/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&!news.some(function(n){return String(n.url||'').split('?')[0]===x.url.split('?')[0]})){
-   news.push({date:x.date,title:x.name+' · CPO 공급망 업데이트',summary:x.text,implication:'제품·시연·실적과 상용 공급/적격성은 분리해 검증',source:'제조사 공식 자료',url:x.url,relevance:'component'});
+   news.push({date:x.date,title:x.title||x.name+' · CPO 공급망 업데이트',summary:x.text,implication:x.kind,source:x.source||'제조사 공식 자료',url:x.url,relevance:'component'});
    news.sort(function(a,b){return String(b.date||'').localeCompare(String(a.date||''))});obj.news=news.slice(0,5);
   }
  });
@@ -110,6 +128,11 @@ function style(){
  "@media(max-width:720px){.cpo26-panel{padding:11px}.cpo26-grid{grid-template-columns:1fr}.cpo26-head strong{font-size:15px}.cpo26-tabs button{padding:8px 10px;font-size:11px}}";
  document.head.appendChild(s);
 }
-function init(){style();mount();enhanceExistingNews();}
+function init(){
+ style();mount();enhanceExistingNews();
+ window.cpoSiteUpdateDate='2026-11-27';
+ var label=document.getElementById('cpoNewsUpdatedLabel');
+ if(label)label.textContent='업체·기사 검토 기준 · 2026-11-27 (한국시간) | 각 카드에 원문 발표일 표시';
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();

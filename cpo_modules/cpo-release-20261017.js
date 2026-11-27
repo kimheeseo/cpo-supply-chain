@@ -296,7 +296,7 @@
       var old=latestBuildVersion.slice(1).split('.').map(Number),v=next.slice(1).split('.').map(Number);
       if(v[0]>old[0]||(v[0]===old[0]&&(v[1]>old[1]||(v[1]===old[1]&&v[2]>old[2]))))latestBuildVersion=next;
     }
-    var current=latestBuildVersion+' · 3D 부품명 분리 · 국내 영업 9개 부품군 · 업체/기사 · '+latestVendorNewsDate();
+    var current=latestBuildVersion+' · CPO 3D / 패키징 · 동향 검토 · '+latestVendorNewsDate();
     if(badge.textContent!==current)badge.textContent=current;
   }
   function init(){initWholeCpoFlow();initKoreaDirectory();appendLatestNews();refreshBadge();var badge=$('#buildBadge');if(badge)new MutationObserver(refreshBadge).observe(badge,{childList:true,characterData:true,subtree:true});}

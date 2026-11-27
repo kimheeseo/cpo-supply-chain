@@ -81,10 +81,10 @@ function clear(s){
 }
 function add(s,type,points,phase){
  var T=s.ctx.T, curve=new T.CatmullRomCurve3(points.map(function(v){return new T.Vector3(v[0],v[1],v[2])}));
- var tube=new T.Mesh(new T.TubeGeometry(curve,54,.067,7,false),new T.MeshBasicMaterial({color:colors[type],transparent:true,opacity:.68,depthWrite:false,depthTest:false}));
+ var tube=new T.Mesh(new T.TubeGeometry(curve,54,.067,7,false),new T.MeshBasicMaterial({color:colors[type],toneMapped:false,transparent:true,opacity:.68,depthWrite:false,depthTest:false}));
  tube.renderOrder=14;s.root.add(tube);
  var dots=[];for(var i=0;i<3;i++){
-  var dot=new T.Mesh(new T.SphereGeometry(.21,12,8),new T.MeshBasicMaterial({color:colors[type],depthTest:false,depthWrite:false}));
+  var dot=new T.Mesh(new T.SphereGeometry(.21,12,8),new T.MeshBasicMaterial({color:colors[type],toneMapped:false,depthTest:false,depthWrite:false}));
   dot.renderOrder=15;s.root.add(dot);dots.push(dot);
  }
  s.paths.push({type:type,curve:curve,line:tube,dots:dots,phase:phase||0});
@@ -93,12 +93,12 @@ function build(s){
  clear(s);
  if(s.kind==='pro'){
   if(s.direction==='tx'){
-   add(s,'data',[[0,2.36,0],[-2.1,2.42,.2],[-5,2.16,0],[-7.6,1.69,0]],.04);
-   add(s,'light',[[-7.6,1.75,0],[-8.6,2.75,-2.9],[-8.0,2.4,-5.7],[-6.7,1.58,-8.08]],.29);
-   add(s,'cw',[[-7.9,2.64,-5.4],[-9.4,3.04,-3.4],[-9.1,2.7,-1.1],[-7.6,1.7,0]],.52);
+   add(s,'data',[[0,2.36,0],[-2.1,2.42,.2],[-5,2.16,0],[-7.6,1.51,0]],.04);
+   add(s,'light',[[-7.6,1.51,0],[-7.6,2.06,-3.94],[-6.7,1.89,-5.78],[-6.7,1.22,-6.65],[-6.7,1.15,-8.19]],.29);
+   add(s,'cw',[[-7.5,1.6,-4.03],[-9.38,2.12,-2.8],[-8.8,1.96,-.4],[-7.6,1.48,0]],.52);
   }else{
-   add(s,'light',[[-6.7,1.58,-8.08],[-8.0,2.4,-5.7],[-8.6,2.75,-2.9],[-7.6,1.75,0]],.04);
-   add(s,'data',[[-7.6,1.69,0],[-5,2.16,0],[-2.1,2.42,.2],[0,2.36,0]],.36);
+   add(s,'light',[[-6.7,1.15,-8.19],[-6.7,1.22,-6.65],[-6.7,1.89,-5.78],[-7.6,2.06,-3.94],[-7.6,1.51,0]],.04);
+   add(s,'data',[[-7.6,1.51,0],[-5,2.16,0],[-2.1,2.42,.2],[0,2.36,0]],.36);
   }
   add(s,'power',[[11,.64,5.6],[7,.66,4.0],[3,.7,3],[0,1.7,0]],.06);
   add(s,'power',[[-11,.64,5.6],[-8,.7,3.8],[-7.6,1.3,0]],.45);
@@ -112,8 +112,8 @@ function build(s){
   add(s,'power',[[7.5,.65,4],[6,1.07,2],[2.65,2.23,0]],.3);
   add(s,'power',[[-7.5,.65,4],[-6,1.07,2],[-3.5,1.98,0]],.67);
  }else if(s.mode==='tsv'){
-  add(s,'data',[[-3.7,.65,-2.2],[-3.7,1.35,-2.2],[-3.7,1.99,-2.2],[-3.7,2.63,-2.2],[-3.7,3.27,-2.2],[-3.7,3.91,-2.2]],.08);
-  add(s,'power',[[3.7,.65,2.2],[3.7,1.35,2.2],[3.7,1.99,2.2],[3.7,2.63,2.2],[3.7,3.27,2.2],[3.7,3.91,2.2]],.52);
+  add(s,'data',[[-3.51,.65,-2.34],[-3.51,1.35,-2.34],[-3.51,1.99,-2.34],[-3.51,2.63,-2.34],[-3.51,3.27,-2.34],[-3.51,3.91,-2.34]],.08);
+  add(s,'power',[[3.51,.65,2.34],[3.51,1.35,2.34],[3.51,1.99,2.34],[3.51,2.63,2.34],[3.51,3.27,2.34],[3.51,3.91,2.34]],.52);
  }else{
   var end=s.withTsv?3.91:2.63;
   add(s,'data',[[0,1.35,0],[0,1.75,0],[0,1.95,0],[0,end,0]],.09);
