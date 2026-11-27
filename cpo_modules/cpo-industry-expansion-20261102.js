@@ -131,6 +131,8 @@ function style(){
 function init(){
  style();mount();enhanceExistingNews();
  window.cpoSiteUpdateDate='2026-11-27';
+ var badge=document.getElementById('buildBadge');
+ if(badge)badge.textContent=badge.textContent.replace(/\d{4}-\d{2}-\d{2}$/,window.cpoSiteUpdateDate);
  var label=document.getElementById('cpoNewsUpdatedLabel');
  if(label)label.textContent='업체·기사 검토 기준 · 2026-11-27 (한국시간) | 각 카드에 원문 발표일 표시';
 }
